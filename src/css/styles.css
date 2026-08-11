@@ -351,22 +351,28 @@ nav a:hover {
   opacity: 0.95;
 }
 
-/* responsive tweaks */
-@media (max-width: 980px) {
-  .services .section-header h2 {
-    font-size: 2rem;
-  }
-  .services .section-header .subtitle {
-    max-width: none;
-  }
+/* Service area header on the right column */
+.service-area .section-header {
+  align-items: flex-start; /* align items to left column */
+  text-align: left; /* left-align heading and paragraph */
+  margin-bottom: 18px;
 }
-@media (max-width: 520px) {
-  .services .section-header h2 {
-    font-size: 1.6rem;
-  }
-  .services .section-header .subtitle {
-    font-size: 0.95rem;
-  }
+.service-area .section-header .pretitle {
+  align-self: flex-start;
+  text-align: left;
+}
+.service-area .section-header h2 {
+  margin: 0 0 8px;
+  font-size: 1.6rem;
+  color: var(--dark-900, #083927);
+  line-height: 1.12;
+  font-weight: 900;
+}
+.service-area .section-header .subtitle {
+  margin: 0 0 14px;
+  color: rgba(0, 0, 0, 0.65);
+  line-height: 1.45;
+  font-weight: 500;
 }
 
 /* Services grid (3 columns x 2 rows) */
@@ -1150,5 +1156,139 @@ footer .container,
   .why-choose .btn.whatsapp {
     padding: 10px 14px;
     font-size: 0.95rem;
+  }
+}
+
+/* footer contact spacing */
+.footer-contact .contact-item {
+  margin-bottom: 18px; /* added space between contact rows */
+}
+
+/* rounded CTA for the phone button */
+a.btn.call-now {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 999px; /* fully rounded */
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.06),
+    rgba(255, 255, 255, 0.02)
+  );
+  color: var(--white);
+  font-weight: 800;
+  text-decoration: none;
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 8px 28px rgba(11, 77, 46, 0.06);
+  margin-top: 12px; /* separate from the block above */
+  transition:
+    transform 140ms ease,
+    background 140ms ease,
+    box-shadow 140ms ease;
+}
+
+a.btn.call-now:hover,
+a.btn.call-now:focus {
+  transform: translateY(-3px);
+  background: rgba(255, 255, 255, 0.12);
+  box-shadow: 0 14px 36px rgba(11, 77, 46, 0.1);
+  outline: none;
+}
+
+/* make the button full-width on very small screens */
+@media (max-width: 520px) {
+  a.btn.call-now {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* Service area map + list (placed above footer) - tuned */
+.service-area {
+  padding: 48px 0;
+  background: transparent;
+}
+.service-area-inner {
+  display: grid;
+  /* map = 40% of width, list = remaining space */
+  grid-template-columns: 50% 1fr;
+  gap: 28px;
+  align-items: start;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 18px;
+  column-gap: 36px;
+}
+
+/* Map panel - responsive iframe with rounded corners and subtle shadow */
+.map-panel .map-wrap {
+  position: relative;
+  width: 100%;
+  height: 380px; /* slightly reduced height */
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 20px 50px rgba(11, 77, 46, 0.06);
+  border: 1px solid rgba(11, 42, 26, 0.06);
+}
+.service-map {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+/* Areas panel & list — white cards with dark text for readability */
+.areas-panel {
+  background: transparent;
+  padding: 6px 4px;
+}
+.areas-panel h3 {
+  margin: 4px 0 18px;
+  font-size: 1.25rem;
+  color: var(--brand);
+  font-weight: 800;
+}
+.areas-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+.areas-list li {
+  /* turn list items into white cards so text is visible */
+  background: #ffffff;
+  color: var(--text, #133322);
+  padding: 12px 16px;
+  border-radius: 12px;
+  font-weight: 700;
+  border: 1px solid rgba(11, 42, 26, 0.04);
+  box-shadow: 0 8px 20px rgba(11, 77, 46, 0.04);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* chevron should use the brand colour so it contrasts on white */
+.areas-list li::after {
+  content: "›";
+  opacity: 0.9;
+  font-weight: 800;
+  transform: translateX(-2px);
+  color: var(--brand);
+}
+
+/* Responsive: stack map over list on small screens */
+@media (max-width: 980px) {
+  .service-area-inner {
+    grid-template-columns: 1fr;
+  }
+  .map-panel .map-wrap {
+    height: 300px;
+  }
+  .areas-panel {
+    margin-top: 18px;
   }
 }
