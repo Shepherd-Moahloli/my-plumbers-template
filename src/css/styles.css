@@ -10,6 +10,7 @@ body {
   --accent: #ffd166;
   --text: #0b2a1a;
   --white: #ffffff;
+  --success: #25d366; /* new: shared green for CTAs (WhatsApp green) */
 }
 
 /* Fix: global box-sizing + full-height + prevent horizontal scroll */
@@ -133,17 +134,20 @@ body {
   padding: 8px 10px;
   border-radius: 6px;
 }
+/* changed: use same green as header/footer for primary header CTA */
 .btn.primary {
-  background: var(--accent);
-  color: var(--text);
+  background: var(--brand);
+  color: var(--white);
   padding: 10px 14px;
   border-radius: 8px;
   text-decoration: none;
   font-weight: 700;
-  box-shadow: 0 6px 18px rgba(11, 42, 26, 0.08);
+  box-shadow: 0 6px 18px rgba(11, 77, 46, 0.08);
   transition:
     transform 0.12s ease,
-    box-shadow 0.12s ease;
+    box-shadow 0.12s ease,
+    background 0.12s ease,
+    color 0.12s ease;
 }
 
 /* Hamburger (mobile) */
@@ -217,11 +221,35 @@ nav a:hover {
   filter: brightness(0.45);
 }
 
-/* keep content above slides */
+/* Force the hero text visible and positioned independently */
 .hero-inner {
-  position: relative;
+  position: relative; /* ensure containing block for absolute child */
   z-index: 2;
   padding-top: 6vh;
+}
+
+/* Override: force hero text to align with header/logo and remove X-translation */
+.hero-inner .hero-content {
+  /* align with the header container (1100px max-width + 18px side padding) */
+  left: calc((100% - 1100px) / 2 + 18px) !important;
+  top: 50% !important;
+  transform: translateY(
+    -50%
+  ) !important; /* vertical center only, no horizontal shift */
+  position: absolute !important;
+  max-width: 640px;
+  width: min(58vw, 640px) !important;
+  margin: 0 !important;
+  z-index: 50 !important;
+  opacity: 1 !important;
+  animation: none !important;
+  transition: left 240ms ease !important;
+}
+
+/* remove any stray animations/transforms applied by duplicate selectors */
+.hero-content {
+  animation: none !important;
+  opacity: 1 !important;
 }
 
 .hero-content {
@@ -276,9 +304,69 @@ nav a:hover {
 /* Container: center content and remove large side gutters that pushed everything to the middle */
 .container {
   max-width: 1100px;
-  margin: 0 200px;
+  margin: 0 auto; /* center container horizontally */
   padding: 0 18px;
   text-align: left;
+}
+/* Section header used by Services / Why Choose / other sections */
+.section-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 28px;
+  text-align: center;
+}
+
+/* Services header: match the Why Choose styling but keep text left-aligned
+   so it flows with the cards/grid. This only affects headers inside the
+   #services/.services container. */
+.services .section-header {
+  align-items: flex-start;
+  text-align: left;
+  padding-left: 0;
+  margin-bottom: 28px;
+}
+.services .section-header .pretitle {
+  text-transform: uppercase;
+  color: var(--brand);
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  font-size: 0.85rem;
+  margin-bottom: 6px;
+}
+.services .section-header h2 {
+  margin: 0 0 12px;
+  font-size: 2.6rem; /* matches why-choose */
+  line-height: 1.05;
+  color: var(--brand);
+  font-weight: 800;
+}
+.services .section-header .subtitle {
+  margin: 0;
+  color: var(--text);
+  font-size: 1.05rem;
+  max-width: 62ch;
+  line-height: 1.6;
+  opacity: 0.95;
+}
+
+/* responsive tweaks */
+@media (max-width: 980px) {
+  .services .section-header h2 {
+    font-size: 2rem;
+  }
+  .services .section-header .subtitle {
+    max-width: none;
+  }
+}
+@media (max-width: 520px) {
+  .services .section-header h2 {
+    font-size: 1.6rem;
+  }
+  .services .section-header .subtitle {
+    font-size: 0.95rem;
+  }
 }
 
 /* Services grid (3 columns x 2 rows) */
@@ -303,10 +391,10 @@ nav a:hover {
   border-radius: 14px;
   overflow: hidden;
   padding: 0;
-  /* stronger base shadow + subtle outline to separate from background */
+  /* green-tinted shadow (replaces the previous darker/black tint) */
   box-shadow:
-    0 18px 46px rgba(11, 42, 26, 0.1),
-    0 6px 18px rgba(11, 42, 26, 0.06);
+    0 18px 46px rgba(11, 77, 46, 0.08),
+    0 6px 18px rgba(11, 77, 46, 0.05);
   border: 1px solid rgba(11, 42, 26, 0.03);
   background: #fff;
   min-height: 0;
@@ -316,12 +404,12 @@ nav a:hover {
     box-shadow 200ms ease;
 }
 
-/* hover elevation to emphasise separation */
+/* hover elevation with slightly stronger green tint */
 .service-card:hover {
   transform: translateY(-6px);
   box-shadow:
-    0 30px 70px rgba(11, 42, 26, 0.14),
-    0 12px 30px rgba(11, 42, 26, 0.06);
+    0 30px 70px rgba(11, 77, 46, 0.12),
+    0 12px 30px rgba(11, 77, 46, 0.06);
 }
 
 /* thumbnail — fixed-height image, top rounded corners */
@@ -476,25 +564,126 @@ header,
   }
 }
 
-/* WhatsApp button */
-.btn.whatsapp {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  background: #25d366;
-  color: #fff;
-  padding: 15px 20px;
+/* Buttons: use same green for filled + outlined variants */
+.btn.primary,
+.btn.fill-success {
+  /* filled: header/footer brand green */
+  background: var(--brand);
+  color: var(--white);
+  padding: 10px 14px;
   border-radius: 2rem;
   text-decoration: none;
   font-weight: 700;
-  box-shadow: 0 6px 18px rgba(37, 211, 102, 0.12);
+  box-shadow: 0 8px 22px rgba(11, 77, 46, 0.12);
   transition:
     transform 0.12s ease,
+    box-shadow 0.12s ease,
+    background 0.12s ease,
+    color 0.12s ease;
+}
+
+/* Keep WhatsApp button matching header/footer green (fills when used) */
+.btn.whatsapp {
+  background: var(--brand);
+  color: var(--white);
+  padding: 12px 18px;
+  border-radius: 2rem;
+  text-decoration: none;
+  font-weight: 700;
+  box-shadow: 0 8px 22px rgba(11, 77, 46, 0.12);
+  transition:
+    transform 0.12s ease,
+    box-shadow 0.12s ease,
+    background 0.12s ease,
+    color 0.12s ease;
+}
+
+/* Outlined variant (use when two CTAs sit side-by-side) */
+.btn.outline-success {
+  background: transparent;
+  color: var(--brand);
+  border: 2px solid var(--brand);
+  padding: 10px 14px;
+  border-radius: 2rem;
+  font-weight: 700;
+  box-shadow: none;
+  transition:
+    transform 0.12s ease,
+    background 0.12s ease,
+    color 0.12s ease,
     box-shadow 0.12s ease;
 }
-.btn.whatsapp:hover {
+.btn.outline-success:hover,
+.btn.outline-success:focus {
+  background: var(--brand);
+  color: var(--white);
+  box-shadow: 0 10px 28px rgba(11, 77, 46, 0.14);
   transform: translateY(-2px);
-  box-shadow: 0 10px 28px rgba(37, 211, 102, 0.14);
+}
+
+/* White outlined button (for header and primary hero CTA) */
+.btn.outline-white {
+  background: transparent;
+  color: var(--white);
+  border: 2px solid rgba(255, 255, 255, 0.95);
+  padding: 10px 14px;
+  border-radius: 2rem;
+  font-weight: 700;
+  box-shadow: none;
+  transition:
+    transform 0.12s ease,
+    background 0.12s ease,
+    color 0.12s ease,
+    box-shadow 0.12s ease;
+}
+.btn.outline-white:hover,
+.btn.outline-white:focus {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--white);
+  box-shadow: 0 10px 28px rgba(11, 77, 46, 0.06);
+  transform: translateY(-2px);
+}
+
+/* Apply white-outline style to header CTA and the "Get a Fast Quote" hero button.
+   This overrides the general .btn.primary appearance for these specific locations. */
+.site-header .btn.primary,
+.hero-ctas a.btn.primary:first-child {
+  background: transparent !important;
+  color: var(--white) !important;
+  border: 2px solid rgba(255, 255, 255, 0.95) !important;
+  box-shadow: none !important;
+  padding: 10px 14px !important;
+  border-radius: 2rem !important;
+  font-weight: 700 !important;
+  transition:
+    transform 0.12s ease,
+    background 0.12s ease,
+    color 0.12s ease,
+    box-shadow 0.12s ease;
+}
+.site-header .btn.primary:hover,
+.hero-ctas a.btn.primary:first-child:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--white);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 28px rgba(11, 77, 46, 0.06);
+}
+
+/* Remove underline on button-style links (cover all states) */
+a.btn,
+a.btn:link,
+a.btn:visited,
+a.btn:hover,
+a.btn:active,
+a.btn:focus {
+  text-decoration: none !important;
+}
+
+/* Keep keyboard focus visible for accessibility */
+a.btn:focus {
+  outline: 3px solid rgba(0, 80, 40, 0.12);
+  outline-offset: 4px;
+  box-shadow: 0 0 0 3px rgba(0, 80, 40, 0.06);
 }
 
 /* Flowing animation bar (decorative) */
@@ -559,7 +748,7 @@ header,
   height: auto;
   display: block;
   border-radius: 18px;
-  box-shadow: 0 18px 40px rgba(11, 42, 26, 0.12);
+  box-shadow: 0 18px 40px rgba(11, 77, 46, 0.08);
   object-fit: cover;
   margin: 0;
 }
@@ -704,6 +893,7 @@ footer,
   );
   color: var(--white);
   padding: 40px 0;
+  margin-top: 48px; /* added breathing room above the footer */
   text-rendering: optimizeLegibility;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.02);
 }
@@ -839,5 +1029,129 @@ footer .container,
   }
   .footer-social {
     order: 3;
+  }
+}
+
+.why-choose {
+  padding: 3.25rem 0;
+  background: #fff;
+}
+.why-choose .container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 18px;
+}
+.why-choose .wc-inner {
+  display: grid;
+  grid-template-columns: 1fr 480px;
+  gap: 36px;
+  align-items: center;
+}
+
+/* Text column */
+.why-choose .wc-label {
+  display: inline-block;
+  text-transform: uppercase;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  /* use brand green instead of the yellow accent */
+  color: var(--brand);
+  margin-bottom: 12px;
+  font-size: 0.85rem;
+}
+.why-choose h2 {
+  margin: 0 0 18px;
+  font-size: 2.6rem;
+  line-height: 1.05;
+  color: var(--brand);
+}
+.why-choose p {
+  margin: 0 0 20px;
+  color: var(--text);
+  font-size: 1.05rem;
+  max-width: 62ch;
+  line-height: 1.6;
+}
+
+/* CTA row */
+.why-choose .wc-cta {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  margin-top: 6px;
+}
+.why-choose .btn.outline-success {
+  border: 2px solid var(--brand);
+  background: transparent;
+  color: var(--brand);
+  padding: 12px 18px;
+  border-radius: 2rem;
+  font-weight: 800;
+  box-shadow: none;
+  transition:
+    background 0.12s ease,
+    color 0.12s ease,
+    transform 0.12s ease,
+    box-shadow 0.12s ease;
+  text-decoration: none; /* remove underline */
+}
+.why-choose .btn.outline-success:hover,
+.why-choose .btn.outline-success:focus {
+  background: var(--brand);
+  color: var(--white);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px rgba(11, 77, 46, 0.12);
+  text-decoration: none;
+}
+
+/* Image column */
+.why-choose .wc-image img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 18px;
+  box-shadow: 0 20px 50px rgba(11, 77, 46, 0.08);
+  object-fit: cover;
+}
+
+/* Responsive */
+@media (max-width: 980px) {
+  .why-choose .wc-inner {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    text-align: left;
+  }
+  .why-choose .wc-image {
+    order: 2;
+    justify-self: center;
+  }
+  .why-choose .wc-image img {
+    max-width: 520px;
+    width: 92%;
+    border-radius: 16px;
+  }
+  .why-choose .wc-text {
+    order: 1;
+  }
+  .why-choose h2 {
+    font-size: 2rem;
+  }
+  .why-choose p {
+    max-width: none;
+  }
+}
+
+@media (max-width: 520px) {
+  .why-choose h2 {
+    font-size: 1.6rem;
+  }
+  .why-choose .wc-cta {
+    justify-content: flex-start;
+    flex-wrap: wrap;
+  }
+  .why-choose .btn.outline-success,
+  .why-choose .btn.whatsapp {
+    padding: 10px 14px;
+    font-size: 0.95rem;
   }
 }
