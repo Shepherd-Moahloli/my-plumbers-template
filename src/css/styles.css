@@ -1,0 +1,620 @@
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+:root {
+  --brand: #0b4d2e;
+  --brand-dark: #073a23;
+  --accent: #ffd166;
+  --text: #0b2a1a;
+  --white: #ffffff;
+}
+
+/* Fix: global box-sizing + full-height + prevent horizontal scroll */
+html {
+  box-sizing: border-box;
+  height: 100%;
+}
+*,
+*::before,
+*::after {
+  box-sizing: inherit;
+}
+html,
+body {
+  height: 100%;
+}
+body {
+  overflow-x: hidden; /* prevent horizontal shift from wide images/negative margins */
+}
+
+/* Professional header */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100; /* sit above hero and other UI */
+  background: linear-gradient(
+    180deg,
+    rgba(11, 77, 46, 0.98),
+    rgba(11, 77, 46, 0.88)
+  );
+  padding: 8px 0; /* consistent top/bottom spacing */
+  backdrop-filter: saturate(120%) blur(4px);
+}
+
+/* subtle bottom fade — keep under header content so transparent areas show the hero */
+.site-header::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 56px; /* tweak for stronger/softer fade */
+  pointer-events: none;
+  z-index: 78; /* under header interactive elements but above page background */
+  background: linear-gradient(
+    180deg,
+    rgba(11, 77, 46, 0) 0%,
+    rgba(11, 77, 46, 0.28) 50%,
+    rgba(11, 77, 46, 0.86) 100%
+  );
+}
+.site-header .container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 12px 18px;
+}
+.header-inner {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 24px;
+  height: 72px; /* keeps vertical alignment consistent */
+}
+
+/* Logo */
+.logo {
+  grid-column: 1;
+  display: flex;
+  align-items: center;
+}
+.logo img {
+  height: 54px;
+  width: auto;
+  display: block;
+}
+
+/* Desktop nav */
+.main-nav {
+  grid-column: 2;
+  justify-self: center;
+  display: block; /* keep block so ul controls layout */
+}
+.main-nav ul {
+  display: flex;
+  gap: 18px;
+  justify-content: center;
+  align-items: center;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.main-nav a {
+  color: var(--white);
+  text-decoration: none;
+  font-weight: 600;
+  padding: 8px 6px;
+  transition:
+    color 0.15s ease,
+    opacity 0.15s ease;
+}
+.main-nav a:hover,
+.main-nav a:focus {
+  color: #d6f8e5;
+  opacity: 0.95;
+}
+
+/* Header actions (phone + CTA) */
+.header-actions {
+  grid-column: 3;
+  margin-left: 0; /* overridden by grid placement */
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  justify-self: end;
+}
+.header-actions .phone {
+  color: var(--white);
+  text-decoration: none;
+  font-weight: 700;
+  background: rgba(255, 255, 255, 0.05);
+  padding: 8px 10px;
+  border-radius: 6px;
+}
+.btn.primary {
+  background: var(--accent);
+  color: var(--text);
+  padding: 10px 14px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 700;
+  box-shadow: 0 6px 18px rgba(11, 42, 26, 0.08);
+  transition:
+    transform 0.12s ease,
+    box-shadow 0.12s ease;
+}
+
+/* Hamburger (mobile) */
+.nav-toggle {
+  display: none;
+  background: transparent;
+  border: 0;
+  padding: 6px;
+  cursor: pointer;
+}
+.nav-toggle span {
+  display: block;
+  width: 20px;
+  height: 2px;
+  background: var(--white);
+  margin: 3px 0;
+  transition:
+    transform 0.2s ease,
+    opacity 0.2s ease;
+}
+
+nav {
+  margin: 20px 0;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  margin: 0 15px;
+}
+
+nav a:hover {
+  text-decoration: underline;
+}
+
+/* Full-bleed hero (consolidated) */
+.hero {
+  width: 100%;
+  min-height: 75vh; /* shorter than 90vh so page content follows sooner */
+  background-image: url("../images/exec-da9b789d-c85b-4e54-a7ef-89726a7a3d73.png");
+  background-size: cover;
+  background-position: center center;
+  position: relative;
+  display: flex;
+  align-items: center;
+  color: #fff;
+  overflow: hidden;
+  z-index: 0;
+}
+
+/* slides row — images laid out horizontally */
+.hero-slides {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  display: flex;
+  align-items: stretch;
+  transition: transform 0.8s cubic-bezier(0.22, 0.9, 0.3, 1);
+  will-change: transform;
+  z-index: 0;
+}
+
+/* each slide image fills the hero area */
+.hero-slides img {
+  flex: 0 0 100%;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: brightness(0.45);
+}
+
+/* keep content above slides */
+.hero-inner {
+  position: relative;
+  z-index: 2;
+  padding-top: 6vh;
+}
+
+.hero-content {
+  max-width: 640px;
+  transform: translateX(-4%);
+  animation: slideIn 700ms ease-out 150ms forwards;
+  margin-top: 0;
+}
+
+.hero-content h1 {
+  font-size: 3.5rem;
+  margin: 0 0 12px;
+  line-height: 1.2;
+}
+
+.hero-content p {
+  font-size: 1.8rem;
+  margin: 0 0 18px;
+  line-height: 1.5;
+}
+
+.hero-ctas {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.hero-ctas a {
+  text-decoration: none;
+  font-weight: 700;
+  border-radius: 2rem;
+  padding: 10px 14px;
+  transition:
+    transform 0.12s ease,
+    box-shadow 0.12s ease;
+}
+
+.btn.primary {
+  border-radius: 2rem;
+}
+
+/* subtle overlay for contrast */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.32), rgba(0, 0, 0, 0.42));
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Container: center content and remove large side gutters that pushed everything to the middle */
+.container {
+  max-width: 1100px;
+  margin: 0 200px;
+  padding: 0 18px;
+  text-align: left;
+}
+
+/* Services grid (3 columns x 2 rows) */
+.services {
+  padding: 2.25rem 0;
+}
+.services h2 {
+  margin-bottom: 1rem;
+  font-size: 1.5rem;
+}
+
+/* grid */
+.service-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  align-items: stretch;
+}
+
+/* card */
+.service-card {
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.04);
+  background: #fff;
+}
+.service-card figure {
+  margin: 0;
+  position: relative;
+  min-height: 160px;
+  display: block;
+}
+.service-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* overlay caption */
+.service-card figcaption {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 1rem;
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.85) 0%,
+    rgba(255, 255, 255, 0.65) 60%,
+    rgba(255, 255, 255, 0.45) 100%
+  );
+  color: #111;
+}
+.service-card h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+.service-card p {
+  margin: 0;
+  font-size: 0.95rem;
+  max-width: 38ch;
+}
+
+/* responsive: 2 cols on tablet, 1 col on mobile */
+@media (max-width: 900px) {
+  .service-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 600px) {
+  .service-grid {
+    grid-template-columns: 1fr;
+  }
+  .service-card figure {
+    min-height: 200px;
+  }
+}
+
+/* Responsive adjustments */
+@media (max-width: 980px) {
+  .quick-quote .qq-inner {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+  .quick-quote .qq-image {
+    order: 2;
+  }
+  .quick-quote .qq-content {
+    order: 1;
+  }
+  .qq-actions {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero h1 {
+    font-size: 2em;
+  }
+
+  .service-item {
+    margin: 5px;
+  }
+}
+
+@media (max-width: 880px) {
+  .main-nav {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 72px;
+    background: linear-gradient(var(--brand), var(--brand-dark));
+    display: none;
+    padding: 12px 18px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.02);
+  }
+  .main-nav ul {
+    flex-direction: column;
+    gap: 10px;
+  }
+  .header-actions .phone {
+    display: none;
+  }
+  .btn.primary {
+    display: none;
+  }
+  .nav-toggle {
+    display: block;
+  }
+
+  .site-header.nav-open .main-nav {
+    display: block;
+  }
+  .site-header.nav-open .nav-toggle span:nth-child(1) {
+    transform: translateY(5px) rotate(45deg);
+  }
+  .site-header.nav-open .nav-toggle span:nth-child(2) {
+    opacity: 0;
+  }
+  .site-header.nav-open .nav-toggle span:nth-child(3) {
+    transform: translateY(-5px) rotate(-45deg);
+  }
+}
+
+header,
+.site-header {
+  text-rendering: optimizeLegibility;
+}
+
+/* optional: make text flow from left to right subtle entrance */
+.hero-content {
+  transform: translateX(-6%);
+  opacity: 0;
+  animation: slideIn 700ms ease-out 150ms forwards;
+  margin-top: 0; /* removed 200px that pushed content down */
+}
+@keyframes slideIn {
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+/* WhatsApp button */
+.btn.whatsapp {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #25d366;
+  color: #fff;
+  padding: 15px 20px;
+  border-radius: 2rem;
+  text-decoration: none;
+  font-weight: 700;
+  box-shadow: 0 6px 18px rgba(37, 211, 102, 0.12);
+  transition:
+    transform 0.12s ease,
+    box-shadow 0.12s ease;
+}
+.btn.whatsapp:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 28px rgba(37, 211, 102, 0.14);
+}
+
+/* Flowing animation bar (decorative) */
+.flow-bar {
+  position: absolute;
+  left: -40%;
+  right: -40%;
+  height: 6px;
+  top: 0;
+  margin-top: -3px;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 209, 102, 0) 0%,
+    rgba(255, 209, 102, 0.9) 50%,
+    rgba(255, 209, 102, 0) 100%
+  );
+  opacity: 0.9;
+  transform: translateX(-100%);
+  animation: slide-right 6s linear infinite;
+}
+
+@keyframes slide-right {
+  0% {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  50% {
+    transform: translateX(0%);
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+}
+
+/* Quick Quote / "Plumbers on the Job" — two-column card with nice spacing */
+.quick-quote {
+  padding: 3rem 0;
+  background: #fff;
+}
+.quick-quote .qq-inner {
+  display: grid;
+  grid-template-columns: 48% 52%;
+  gap: 32px;
+  align-items: center;
+}
+
+/* image block */
+.qq-image {
+  display: block;
+  justify-self: start;
+}
+.qq-image img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 18px;
+  box-shadow: 0 18px 40px rgba(11, 42, 26, 0.12);
+  object-fit: cover;
+  margin: 0;
+}
+
+/* content block */
+.qq-content {
+  padding: 6px 8px;
+}
+.qq-content h2 {
+  margin: 0 0 12px;
+  font-size: 2rem;
+  line-height: 1.15;
+  color: var(--text);
+}
+.qq-content p {
+  margin: 0 0 18px;
+  color: #2a2a2a;
+  font-size: 1rem;
+  max-width: 48ch;
+  line-height: 1.45;
+}
+
+/* actions (buttons) */
+.qq-actions {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+/* make CTA sizes consistent with header buttons */
+.btn.primary,
+.btn.whatsapp {
+  padding: 12px 18px;
+  border-radius: 2rem;
+  box-shadow: 0 8px 22px rgba(11, 42, 26, 0.08);
+  font-weight: 800;
+}
+
+/* subtle responsive adjustments */
+@media (max-width: 980px) {
+  .quick-quote .qq-inner {
+    grid-template-columns: 1fr;
+    text-align: center;
+    gap: 20px;
+  }
+  .qq-image {
+    order: 2;
+    justify-self: center;
+  }
+  .qq-image img {
+    max-width: 520px;
+    width: 92%;
+    border-radius: 16px;
+  }
+  .qq-content {
+    order: 1;
+    padding: 0;
+  }
+  .qq-actions {
+    justify-content: center;
+  }
+}
+
+/* small screens: tighten spacing and scale heading */
+@media (max-width: 600px) {
+  .quick-quote {
+    padding: 2rem 0;
+  }
+  .qq-content h2 {
+    font-size: 1.6rem;
+  }
+  .qq-image img {
+    border-radius: 12px;
+  }
+}
+
+/* small hero and content flow tweaks */
+.hero {
+  min-height: 90vh; /* nudge content up so page flows sooner */
+  display: flex;
+  align-items: center;
+  padding: 28px 0;
+}
+.hero-inner {
+  padding-top: 4vh;
+}
