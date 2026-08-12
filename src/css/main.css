@@ -1,0 +1,89 @@
+.hero-content.pre-slide {
+  opacity: 0;
+  transform: translateX(-36px);
+}
+
+.hero-content.slide-in-left {
+  animation: slideInFromLeft 640ms cubic-bezier(0.22, 0.9, 0.35, 1) forwards;
+}
+
+@keyframes slideInFromLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-36px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* respect user preference for reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .hero-content.slide-in-left,
+  .hero-content.pre-slide {
+    animation: none !important;
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* Hover / focus lift for card images (and make them clickable) */
+.service-card img,
+.service-card figure img {
+  display: block;
+  width: 100%;
+  height: 320px; /* increased height */
+  object-fit: cover; /* maintain aspect and crop nicely */
+  padding: 16px; /* add space around the image */
+  box-sizing: border-box; /* include padding in width/height */
+  border-radius: 30px;
+  transition:
+    transform 280ms cubic-bezier(0.22, 0.9, 0.35, 1),
+    box-shadow 280ms ease;
+  will-change: transform;
+  cursor: pointer;
+  background-color: #fff; /* visible padding area — adjust if needed */
+}
+
+.service-card:hover img,
+.service-card:focus-within img,
+.service-card img:focus {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 14px 34px rgba(4, 30, 18, 0.08);
+  outline: none;
+}
+
+/* apply same cursor and subtle effect to the quick-quote / wc images if desired */
+
+.wc-image img {
+  cursor: pointer;
+  width: 100%;
+  height: 260px; /* larger height for these thumbnails too */
+  object-fit: cover;
+
+  box-sizing: border-box;
+  transition:
+    transform 280ms cubic-bezier(0.22, 0.9, 0.35, 1),
+    box-shadow 280ms ease;
+}
+
+.qq-image:hover img,
+.wc-image:hover img,
+.qq-image:focus-within img,
+.wc-image:focus-within img {
+  transform: translateY(-6px) scale(1.01);
+  box-shadow: 0 10px 26px rgba(4, 30, 18, 0.06);
+}
+
+/* respect user preference for reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .service-card img,
+  .qq-image img,
+  .wc-image img {
+    transition: none !important;
+    transform: none !important;
+    box-shadow: none !important;
+  }
+}

@@ -3,6 +3,9 @@ body {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
+  cursor:
+    url("../images/hammer-cursor.png") 8 6,
+    pointer;
 }
 :root {
   --brand: #0b4d2e;
@@ -363,8 +366,8 @@ nav a:hover {
 }
 .service-area .section-header h2 {
   margin: 0 0 8px;
-  font-size: 1.6rem;
-  color: var(--dark-900, #083927);
+  font-size: 2.6rem;
+  color: var(--brand);
   line-height: 1.12;
   font-weight: 900;
 }
@@ -1002,6 +1005,26 @@ footer .container,
   fill: currentColor;
 }
 
+/* social icon SVG sizing inside footer */
+.footer-social .icons .social-icon img {
+  width: 18px;
+  height: 18px;
+  display: block;
+  object-fit: contain;
+}
+
+/* tighten spacing if needed */
+.footer-social .icons .social-icon {
+  padding: 8px;
+  border-radius: 8px;
+}
+
+/* optional: stronger hover */
+.footer-social .icons .social-icon:hover {
+  transform: translateY(-3px);
+  transition: transform 140ms ease;
+}
+
 /* small print / legal */
 .footer-legal {
   margin-top: 8px;
@@ -1112,7 +1135,7 @@ footer .container,
   width: 100%;
   height: auto;
   display: block;
-  border-radius: 18px;
+  border-radius: 30px;
   box-shadow: 0 20px 50px rgba(11, 77, 46, 0.08);
   object-fit: cover;
 }
@@ -1226,7 +1249,7 @@ a.btn.call-now:focus {
 .map-panel .map-wrap {
   position: relative;
   width: 100%;
-  height: 380px; /* slightly reduced height */
+  height: 420px; /* slightly reduced height */
   border-radius: 12px;
   overflow: hidden;
   box-shadow: 0 20px 50px rgba(11, 77, 46, 0.06);
@@ -1252,32 +1275,60 @@ a.btn.call-now:focus {
 }
 .areas-list {
   list-style: none;
-  margin: 0;
   padding: 0;
+  margin: 0;
   display: grid;
-  gap: 12px;
+  grid-template-columns: repeat(2, 1fr); /* two columns */
+  gap: 0.75rem; /* spacing between cards */
 }
+
 .areas-list li {
-  /* turn list items into white cards so text is visible */
-  background: #ffffff;
-  color: var(--text, #133322);
-  padding: 12px 16px;
+  background: var(--card-bg, #fff);
+  padding: 1rem 1.25rem;
   border-radius: 12px;
-  font-weight: 700;
-  border: 1px solid rgba(11, 42, 26, 0.04);
-  box-shadow: 0 8px 20px rgba(11, 77, 46, 0.04);
+  box-shadow: 0 6px 18px rgba(16, 24, 32, 0.06);
   display: flex;
   align-items: center;
   justify-content: space-between;
+  font-weight: 700;
+  color: var(--text-dark, #0b3b2b);
+
+  /* new: make items interactive */
+  cursor: pointer;
+  transition:
+    transform 180ms cubic-bezier(0.2, 0.9, 0.2, 1),
+    box-shadow 180ms ease,
+    background-color 120ms ease;
+  will-change: transform, box-shadow;
 }
 
-/* chevron should use the brand colour so it contrasts on white */
+/* new: hover + keyboard focus state */
+.areas-list li:hover,
+.areas-list li:focus,
+.areas-list li:focus-visible {
+  transform: translateY(-6px) scale(1.01);
+  box-shadow: 0 22px 46px rgba(11, 77, 46, 0.1);
+  background-color: rgba(11, 77, 46, 0.02); /* subtle tint on hover */
+  outline: none;
+}
+
+/* visible focus ring for keyboard users (applies when element can receive focus) */
+.areas-list li:focus-visible {
+  box-shadow: 0 22px 46px rgba(11, 77, 46, 0.12);
+  outline: 3px solid rgba(11, 77, 46, 0.12);
+  outline-offset: 4px;
+}
+
+/* remove the arrow on the right */
 .areas-list li::after {
-  content: "›";
-  opacity: 0.9;
-  font-weight: 800;
-  transform: translateX(-2px);
-  color: var(--brand);
+  content: none;
+}
+
+/* responsive: stack on small screens */
+@media (max-width: 720px) {
+  .areas-list {
+    grid-template-columns: 1fr;
+  }
 }
 
 /* Responsive: stack map over list on small screens */
@@ -1291,4 +1342,102 @@ a.btn.call-now:focus {
   .areas-panel {
     margin-top: 18px;
   }
+}
+
+/* reveal baseline (no directional offset here) */
+.reveal {
+  opacity: 0;
+  transition:
+    transform 760ms cubic-bezier(0.2, 0.9, 0.2, 1),
+    opacity 560ms ease;
+  will-change: transform, opacity;
+}
+
+/* directional starting offsets */
+.reveal-from-left {
+  transform: translateX(-36px);
+}
+.reveal-from-right {
+  transform: translateX(36px);
+}
+
+/* when element enters viewport */
+.reveal.in-view {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* slightly different feel for the map: subtle scale + translate */
+.map-panel .map-wrap.reveal-from-left {
+  transform: translateX(-28px) scale(0.997);
+}
+.map-panel .map-wrap.reveal-from-right {
+  transform: translateX(28px) scale(0.997);
+}
+.map-panel .map-wrap.reveal.in-view {
+  transform: translateX(0) scale(1);
+  transition-duration: 820ms;
+}
+
+/* reduce motion for users who prefer it */
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .reveal.in-view,
+  .reveal-from-left,
+  .reveal-from-right {
+    transition: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}
+
+/* Hammer "knock" cursor (hidden by default; shown/animated by JS) */
+/* ...existing code... */
+
+/* hide native cursor while hammer is active (global) */
+.hammer-active,
+.hammer-active * {
+  cursor: none !important;
+}
+
+/* hammer element */
+#hammer-cursor {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 56px; /* adjust <=128px for best browser support */
+  height: 56px;
+  background: url("../images/hammer-cursor.png") center / contain no-repeat;
+  pointer-events: none; /* don't block clicks */
+  transform: translate(-50%, -50%) rotate(-18deg);
+  opacity: 0;
+  z-index: 99999;
+  will-change: transform, left, top, opacity;
+  transition: opacity 120ms linear;
+}
+
+/* animated knock */
+#hammer-cursor.knock {
+  opacity: 1;
+  animation: hammer-knock 420ms ease-in-out infinite;
+}
+
+@keyframes hammer-knock {
+  0% {
+    transform: translate(-50%, -50%) rotate(-24deg) translateX(-4px)
+      translateY(-2px);
+  }
+  50% {
+    transform: translate(-50%, -50%) rotate(20deg) translateX(6px)
+      translateY(0px);
+  }
+  100% {
+    transform: translate(-50%, -50%) rotate(-24deg) translateX(-4px)
+      translateY(-2px);
+  }
+}
+
+/* helper to opt-out from global hammer effect */
+.no-hammer {
+  cursor: auto !important;
 }
